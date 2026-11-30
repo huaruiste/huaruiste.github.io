@@ -4,109 +4,254 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Robert Chan · 个人主页</title>
+<meta name="description" content="Robert Chan 的个人主页，记录我关注的东西、做过的事和常用的链接。">
 <style>
   :root {
-    --bg: #f7f7f5;
+    --bg: #f6f7f9;
     --surface: #ffffff;
-    --text: #1c1c1a;
-    --muted: #6b6b66;
-    --accent: #185fa5;
-    --accent-soft: #e6f1fb;
-    --border: #e5e4df;
+    --text: #1a1d21;
+    --muted: #626b76;
+    --faint: #8b939d;
+    --accent: #2563a8;
+    --accent-soft: #eaf2fb;
+    --border: #e6e9ed;
+    --radius: 14px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.7;
+    line-height: 1.75;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
-  header { padding: 88px 0 56px; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+  a { color: inherit; }
+
+  /* 顶部导航 */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 0; border-bottom: 1px solid var(--border);
+  }
+  nav .brand { font-weight: 600; font-size: 15px; letter-spacing: -0.2px; }
+  nav .nav-links { display: flex; gap: 22px; }
+  nav .nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; }
+  nav .nav-links a:hover { color: var(--accent); }
+
+  /* 头部区 */
+  header { padding: 72px 0 56px; }
   .avatar {
-    width: 84px; height: 84px; border-radius: 50%;
+    width: 76px; height: 76px; border-radius: 22px;
+    background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 600; letter-spacing: 1px;
+    margin-bottom: 26px;
+  }
+  h1 { font-size: 36px; font-weight: 650; letter-spacing: -1px; line-height: 1.3; }
+  .role { font-size: 18px; color: var(--accent); margin-top: 10px; font-weight: 500; }
+  .lead { font-size: 16px; color: var(--muted); margin-top: 22px; max-width: 600px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn {
+    display: inline-block; padding: 11px 20px; border-radius: 10px;
+    text-decoration: none; font-size: 14px; font-weight: 500;
+    transition: transform .15s, background .15s, border-color .15s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #1d5190; }
+  .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--accent); }
+
+  /* 通用区块 */
+  section { padding: 20px 0 44px; }
+  .sec-title {
+    font-size: 13px; font-weight: 600; color: var(--faint);
+    letter-spacing: 1.4px; text-transform: uppercase;
+    margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+  }
+  .sec-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+  /* 关于我 */
+  .about p { color: var(--muted); font-size: 15px; margin-bottom: 14px; max-width: 640px; }
+  .about p strong { color: var(--text); font-weight: 600; }
+
+  /* 兴趣网格 */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .tile {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 22px 24px;
+  }
+  .tile .icon {
+    width: 38px; height: 38px; border-radius: 10px;
     background: var(--accent-soft); color: var(--accent);
     display: flex; align-items: center; justify-content: center;
-    font-size: 30px; font-weight: 500; margin-bottom: 24px;
-    border: 1px solid var(--border);
+    font-size: 18px; margin-bottom: 14px;
   }
-  h1 { font-size: 32px; font-weight: 600; letter-spacing: -0.5px; }
-  .subtitle { font-size: 17px; color: var(--muted); margin-top: 8px; }
-  .intro { font-size: 16px; color: var(--muted); margin-top: 20px; max-width: 560px; }
-  section { padding: 8px 0 48px; }
-  h2 {
-    font-size: 14px; font-weight: 600; color: var(--muted);
-    text-transform: uppercase; letter-spacing: 1.2px;
-    margin-bottom: 18px;
-  }
-  .card {
+  .tile h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .tile p { font-size: 13px; color: var(--muted); }
+
+  /* 项目卡片 */
+  .project {
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: 12px; padding: 22px 24px; margin-bottom: 14px;
+    border-radius: var(--radius); padding: 24px 26px; margin-bottom: 14px;
+    display: flex; gap: 18px; align-items: flex-start;
   }
-  .card h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
-  .card p { font-size: 14px; color: var(--muted); }
-  .links { display: flex; flex-wrap: wrap; gap: 10px; }
-  .links a {
-    display: inline-block; padding: 9px 18px; border-radius: 8px;
+  .project .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); margin-top: 9px; flex-shrink: 0;
+  }
+  .project h3 { font-size: 16px; font-weight: 600; margin-bottom: 5px; }
+  .project h3 a { text-decoration: none; }
+  .project h3 a:hover { color: var(--accent); }
+  .project p { font-size: 14px; color: var(--muted); }
+  .tag {
+    display: inline-block; margin-top: 10px; padding: 3px 10px;
+    background: var(--accent-soft); color: var(--accent);
+    border-radius: 20px; font-size: 12px;
+  }
+
+  /* 联系方式 */
+  .contact-list { display: flex; flex-direction: column; gap: 10px; }
+  .contact-list a {
+    display: flex; align-items: center; justify-content: space-between;
     background: var(--surface); border: 1px solid var(--border);
-    color: var(--text); text-decoration: none; font-size: 14px;
-    transition: border-color .15s, background .15s;
+    border-radius: 12px; padding: 15px 20px; text-decoration: none;
+    font-size: 14px; transition: border-color .15s, transform .15s;
   }
-  .links a:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-  footer { padding: 32px 0 56px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
-  code { background: var(--accent-soft); color: var(--accent); padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+  .contact-list a:hover { border-color: var(--accent); transform: translateX(2px); }
+  .contact-list .label { color: var(--muted); }
+  .contact-list .arrow { color: var(--faint); }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 28px 0 56px;
+    font-size: 13px; color: var(--faint);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  code { background: var(--accent-soft); color: var(--accent); padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 30px; }
+    header { padding: 48px 0 40px; }
+    .grid { grid-template-columns: 1fr; }
+    nav .nav-links { gap: 14px; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
 
+  <!-- 顶部导航：链接指向页面内各区块 -->
+  <nav>
+    <div class="brand">Robert Chan</div>
+    <div class="nav-links">
+      <a href="#about">关于</a>
+      <a href="#interests">关注</a>
+      <a href="#projects">项目</a>
+      <a href="#contact">联系</a>
+    </div>
+  </nav>
+
+  <!-- 头部：改名字、定位、简介 -->
   <header>
     <div class="avatar">RC</div>
-    <h1>Robert Chan</h1>
-    <div class="subtitle">你好，欢迎来到我的个人主页</div>
-    <p class="intro">这里用来介绍我自己、记录我做过的事情，以及放上对我重要的链接。想了解我，从下面开始就好。</p>
+    <h1>你好，我是 Robert Chan</h1>
+    <div class="role">持续学习者 · 工具爱好者</div>
+    <p class="lead">
+      我喜欢把复杂的东西理清楚，把重复的事情变简单。这里记录我关注的方向、做过的小项目，
+      以及常用的链接——算是我在网络上的一张名片。
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#contact">联系我</a>
+      <a class="btn btn-ghost" href="#projects">看看我的项目</a>
+    </div>
   </header>
 
-  <section>
-    <h2>关于我</h2>
-    <div class="card">
-      <h3>一句话介绍</h3>
-      <!-- 把下面这句话改成你自己的介绍 -->
-      <p>在这里写一句关于你的介绍，比如你的职业、兴趣，或你正在专注的事情。这是别人最先看到的地方。</p>
-    </div>
-    <div class="card">
-      <h3>我在做什么</h3>
-      <!-- 把下面这段改成你近期的项目、工作或学习计划 -->
-      <p>写几句话介绍你最近在忙什么、对什么感兴趣。保持简单真实就好，不用写得很正式。</p>
+  <!-- 关于我：换成你自己的介绍 -->
+  <section id="about" class="about">
+    <div class="sec-title">关于我</div>
+    <p>
+      我是一个对世界保持好奇的人，习惯从问题出发去找方法。相比空谈，我更喜欢动手试一试，
+      把学到的东西真正用起来。
+    </p>
+    <p>
+      最近我在系统地整理自己的<strong>知识库与工作台</strong>，把读过的内容、做过的事情沉淀下来。
+      我相信"记录即思考"，好的工具加上好的习惯，能让普通人的效率提升一大截。
+    </p>
+    <p>
+      这个主页本身就是我的一次练习——从零开始，把它变成可以在线访问的小小作品。
+    </p>
+  </section>
+
+  <!-- 关注的领域：改成你真正感兴趣的方向 -->
+  <section id="interests">
+    <div class="sec-title">我关注的领域</div>
+    <div class="grid">
+      <div class="tile">
+        <div class="icon">⚡</div>
+        <h3>效率工具</h3>
+        <p>琢磨各种工具和方法，让日常操作更快、更顺手。</p>
+      </div>
+      <div class="tile">
+        <div class="icon">📚</div>
+        <h3>知识管理</h3>
+        <p>用笔记和分类，把零散的信息变成能复用的积累。</p>
+      </div>
+      <div class="tile">
+        <div class="icon">🔧</div>
+        <h3>自动化</h3>
+        <p>把重复的步骤交给工具，省下时间做更重要的事。</p>
+      </div>
+      <div class="tile">
+        <div class="icon">✨</div>
+        <h3>设计与体验</h3>
+        <p>在意细节，喜欢清爽、好用、让人舒服的东西。</p>
+      </div>
     </div>
   </section>
 
-  <section>
-    <h2>作品与项目</h2>
-    <!-- 复制下面这个 card 块，就能增加更多项目 -->
-    <div class="card">
-      <h3>项目一</h3>
-      <p>一句话说明这个项目是什么、你做了什么。有链接的话可以把标题改成 <code>&lt;a href="链接"&gt;项目一&lt;/a&gt;</code>。</p>
+  <!-- 项目：换成你自己做过的事，复制 .project 块可增加 -->
+  <section id="projects">
+    <div class="sec-title">我正在做</div>
+
+    <div class="project">
+      <div class="dot"></div>
+      <div>
+        <h3>个人主页</h3>
+        <p>就是这个网站。用 GitHub Pages 搭建，不花一分钱，随时可以更新内容。</p>
+        <span class="tag">GitHub Pages</span>
+      </div>
     </div>
-    <div class="card">
-      <h3>项目二</h3>
-      <p>第二个项目，照着上面的格式写就行。不需要的卡片直接删掉。</p>
+
+    <div class="project">
+      <div class="dot"></div>
+      <div>
+        <h3>云端笔记本</h3>
+        <p>一个私有仓库，用来存放读书笔记、工作日志和灵感，自带历史版本，改错了也能找回来。</p>
+        <span class="tag">笔记 · 知识管理</span>
+      </div>
     </div>
   </section>
 
-  <section>
-    <h2>找到我</h2>
-    <!-- 换成你真实的链接；不想要的直接删掉 -->
-    <div class="links">
-      <a href="mailto:xy.c@live.com">发邮件给我</a>
-      <a href="https://github.com/huaruiste">GitHub</a>
-      <!-- 想加微信、微博、知乎等，复制一行改掉 href 和文字 -->
+  <!-- 联系方式：换成你真实的链接 -->
+  <section id="contact">
+    <div class="sec-title">找到我</div>
+    <div class="contact-list">
+      <a href="mailto:xy.c@live.com">
+        <span class="label">邮箱 · xy.c@live.com</span>
+        <span class="arrow">→</span>
+      </a>
+      <a href="https://github.com/huaruiste" target="_blank" rel="noopener">
+        <span class="label">GitHub · @huaruiste</span>
+        <span class="arrow">→</span>
+      </a>
+      <!-- 想加微信、微博、知乎等，复制上面一条，改掉网址和文字即可 -->
     </div>
   </section>
 
   <footer>
-    用 GitHub Pages 搭建 · 想改内容就编辑 <code>index.html</code> 这个文件
+    <span>用 GitHub Pages 搭建</span>
+    <span>想改内容，编辑仓库里的 <code>index.html</code></span>
   </footer>
 
 </div>
